@@ -39,6 +39,7 @@ M.defaults = {
 
   -- Floating window options
   window = {
+    -- Border style: "none", "single", "double", "rounded", "solid", "shadow", or false to disable
     border = "rounded",
     -- Offset from cursor position
     row_offset = -2,

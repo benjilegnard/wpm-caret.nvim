@@ -79,18 +79,32 @@ function M.show(wpm, message)
   -- Calculate position
   local row, col = get_window_position()
 
+  -- Check if border is enabled
+  local border = cfg.window.border
+  local has_border = border and border ~= "none" and border ~= false
+
+  -- Adjust row offset: border adds 1 row of padding, so without border we need to compensate
+  local adjusted_row = row
+  if not has_border then
+    adjusted_row = row + 1 -- Move up by 1 less since there's no border padding
+  end
+
   -- Window options
   local win_opts = {
     relative = "cursor",
-    row = row,
+    row = adjusted_row,
     col = col,
     width = #text,
     height = 1,
     style = "minimal",
-    border = cfg.window.border,
     focusable = false,
     zindex = 50,
   }
+
+  -- Add border only if configured
+  if has_border then
+    win_opts.border = border
+  end
 
   -- Create or update window
   if float_win and vim.api.nvim_win_is_valid(float_win) then

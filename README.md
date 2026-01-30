@@ -77,7 +77,9 @@ require("wpm-caret").setup({
 
   -- Floating window options
   window = {
-    border = "rounded", -- "none", "single", "double", "rounded", "solid", "shadow"
+    -- Border style: "single", "double", "rounded", "solid", "shadow"
+    -- Set to "none" or false to disable border
+    border = "rounded",
     row_offset = -2,    -- Vertical offset from cursor
     col_offset = 0,     -- Horizontal offset from cursor
   },
